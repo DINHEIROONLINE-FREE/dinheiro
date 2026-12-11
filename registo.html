@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conta — Ranking24</title>
+<meta name="description" content="Crie a sua conta Ranking24 e submeta o seu blog, jornal ou revista para indexação rápida no Google.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="page-auth">
+<header class="topbar">
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">⚡ Ranking<span>24</span></a>
+    <nav class="menu" id="menu">
+      <a href="index.html#como-funciona">Como funciona</a>
+      <a href="index.html#planos">Planos</a>
+      <a href="painel.html">Painel</a>
+    </nav>
+    <div class="nav-cta" id="navCta"></div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="tab active" data-tab="registo">Criar conta</button>
+      <button class="tab" data-tab="login">Entrar</button>
+    </div>
+
+    <form id="formRegisto" class="auth-form" novalidate>
+      <h1>Crie a sua conta grátis</h1>
+      <p class="muted">Submeta sites, siga feeds e acelere o seu SEO em minutos.</p>
+      <label>Nome completo
+        <input type="text" id="nome" placeholder="Ex.: Ana Silva" required>
+      </label>
+      <label>E-mail
+        <input type="email" id="email" placeholder="voce@email.com" required>
+      </label>
+      <label>Palavra-passe
+        <input type="password" id="senha" placeholder="Mínimo 6 caracteres" required minlength="6">
+      </label>
+      <label>País (para ranking nacional)
+        <select id="pais">
+          <option value="Angola">Angola</option>
+          <option value="Brasil">Brasil</option>
+          <option value="Portugal">Portugal</option>
+          <option value="Moçambique">Moçambique</option>
+          <option value="Cabo Verde">Cabo Verde</option>
+          <option value="Guiné-Bissau">Guiné-Bissau</option>
+          <option value="São Tomé e Príncipe">São Tomé e Príncipe</option>
+          <option value="Timor-Leste">Timor-Leste</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+      <p class="form-msg" id="msgRegisto"></p>
+    </form>
+
+    <form id="formLogin" class="auth-form hidden" novalidate>
+      <h1>Bem-vindo de volta</h1>
+      <p class="muted">Entre para aceder ao seu painel.</p>
+      <label>E-mail
+        <input type="email" id="emailLogin" placeholder="voce@email.com" required>
+      </label>
+      <label>Palavra-passe
+        <input type="password" id="senhaLogin" placeholder="••••••••" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      <p class="form-msg" id="msgLogin"></p>
+    </form>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+(function(){
+  // Tabs registo/login
+  const tabs = document.querySelectorAll('.tab');
+  const forms = { registo: document.getElementById('formRegisto'), login: document.getElementById('formLogin') };
+  function showTab(name){
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    Object.keys(forms).forEach(k => forms[k].classList.toggle('hidden', k !== name));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  if (location.hash === '#login') showTab('login');
+
+  // Registo
+  document.getElementById('formRegisto').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const senha = document.getElementById('senha').value;
+    const pais = document.getElementById('pais').value;
+    const msg = document.getElementById('msgRegisto');
+    if (!nome || !email || senha.length < 6) {
+      msg.textContent = 'Preencha todos os campos. A palavra-passe precisa de 6+ caracteres.';
+      msg.className = 'form-msg error'; return;
+    }
+    const r = Ranking24.register({ nome, email, senha, pais });
+    if (!r.ok) { msg.textContent = r.error; msg.className = 'form-msg error'; return; }
+    msg.textContent = 'Conta criada! A redirecionar para o painel…';
+    msg.className = 'form-msg success';
+    setTimeout(() => location.href = 'painel.html', 700);
+  });
+
+  // Login
+  document.getElementById('formLogin').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('emailLogin').value.trim().toLowerCase();
+    const senha = document.getElementById('senhaLogin').value;
+    const msg = document.getElementById('msgLogin');
+    const r = Ranking24.login(email, senha);
+    if (!r.ok) { msg.textContent = r.error; msg.className = 'form-msg error'; return; }
+    msg.textContent = 'Login efetuado! A abrir o painel…';
+    msg.className = 'form-msg success';
+    setTimeout(() => location.href = 'painel.html', 500);
+  });
+})();
+</script>
+</body>
+</html>

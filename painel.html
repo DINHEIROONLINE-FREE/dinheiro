@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Ranking24</title>
+<meta name="description" content="Painel Ranking24: submeta sites, acompanhe o ranking, veja feeds de notícias ao vivo e gere meta tags e sitemaps.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="page-dashboard">
+<header class="topbar">
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">⚡ Ranking<span>24</span></a>
+    <nav class="menu" id="menu">
+      <a href="index.html#como-funciona">Como funciona</a>
+      <a href="#sites">Meus sites</a>
+      <a href="#feeds">Feeds</a>
+      <a href="#ferramentas">Ferramentas</a>
+    </nav>
+    <div class="nav-cta" id="navCta"></div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main class="container dash">
+  <section class="dash-hero">
+    <div>
+      <h1>Olá, <span id="nomeUtilizador">utilizador</span> 👋</h1>
+      <p class="muted">Aqui está o estado do seu SEO hoje. Publique <strong>20 notícias/dia</strong> para manter o ritmo de indexação.</p>
+    </div>
+    <div class="dash-hero-actions">
+      <a href="#submeter" class="btn btn-primary">+ Submeter site</a>
+      <button class="btn btn-ghost" id="btnLogout">Sair</button>
+    </div>
+  </section>
+
+  <div class="gate hidden" id="gate">
+    <h2>Entre na sua conta para aceder ao painel</h2>
+    <p>O registo é grátis e leva menos de um minuto.</p>
+    <a href="registo.html" class="btn btn-primary">Criar conta / Entrar</a>
+  </div>
+
+  <div id="dashContent" class="hidden">
+    <section class="stats-grid">
+      <div class="stat"><span class="stat-label">Sites submetidos</span><strong id="statSites">0</strong></div>
+      <div class="stat"><span class="stat-label">Notícias hoje</span><strong id="statNoticias">0</strong></div>
+      <div class="stat"><span class="stat-label">Posição média (país)</span><strong id="statPosicao">—</strong></div>
+      <div class="stat"><span class="stat-label">Indexação</span><strong class="ok">24h</strong></div>
+    </section>
+
+    <!-- SUBMETER -->
+    <section id="submeter" class="panel">
+      <h2>Submeter um site</h2>
+      <p class="muted">Blogs, sites, jornais, revistas, magazines e portais de notícias são bem-vindos.</p>
+      <form id="formSubmeter" class="form-grid" novalidate>
+        <label>Nome do site
+          <input type="text" id="siteNome" placeholder="Ex.: Jornal de Angola Digital" required>
+        </label>
+        <label>URL
+          <input type="url" id="siteUrl" placeholder="https://oseusite.com" required>
+        </label>
+        <label>Tipo
+          <select id="siteTipo">
+            <option>Blog</option><option>Jornal</option><option>Revista</option>
+            <option>Magazine</option><option>Site</option><option>Portal de notícias</option>
+          </select>
+        </label>
+        <label>País alvo
+          <select id="sitePais"></select>
+        </label>
+        <label class="full">Descrição (para meta tags)
+          <textarea id="siteDescricao" rows="2" placeholder="Do que fala o seu site?"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Submeter para indexação</button>
+      </form>
+      <p class="form-msg" id="msgSubmeter"></p>
+    </section>
+
+    <!-- MEUS SITES -->
+    <section id="sites" class="panel">
+      <h2>Meus sites</h2>
+      <div id="listaSites" class="site-list"></div>
+    </section>
+
+    <!-- FEEDS -->
+    <section id="feeds" class="panel">
+      <h2>📡 Feeds de notícias ao vivo</h2>
+      <p class="muted">Últimas notícias das redações mais importantes da web — atualizadas automaticamente. Use como pauta para as suas 20 publicações diárias.</p>
+      <div class="feed-controls">
+        <select id="feedFonte"></select>
+        <button class="btn btn-outline" id="btnAtualizarFeeds">Atualizar</button>
+        <span class="muted" id="feedEstado">A carregar feeds…</span>
+      </div>
+      <div id="feedLista" class="feed-list"></div>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section id="ferramentas" class="panel">
+      <h2>🛠️ Ferramentas SEO</h2>
+      <div class="tools-grid">
+        <div class="tool">
+          <h3>Gerador de meta tags</h3>
+          <label>Título <input type="text" id="mtTitulo" placeholder="Título do artigo (máx. 60 car.)"></label>
+          <label>Descrição <textarea id="mtDescricao" rows="2" placeholder="Descrição de 150–160 car."></textarea></label>
+          <label>Palavras-chave (separadas por vírgula) <input type="text" id="mtKeywords"></label>
+          <label>URL canónico <input type="url" id="mtUrl" placeholder="https://oseusite.com/artigo"></label>
+          <button class="btn btn-outline" id="btnGerarMeta">Gerar meta tags</button>
+          <pre class="code" id="mtSaida"></pre>
+        </div>
+        <div class="tool">
+          <h3>Gerador de sitemap</h3>
+          <p class="muted">Cole um URL por linha. O sitemap XML é gerado na hora.</p>
+          <textarea id="smUrls" rows="6" placeholder="https://oseusite.com/noticia-1&#10;https://oseusite.com/noticia-2"></textarea>
+          <button class="btn btn-outline" id="btnGerarSitemap">Gerar sitemap.xml</button>
+          <pre class="code" id="smSaida"></pre>
+        </div>
+        <div class="tool">
+          <h3>robots.txt</h3>
+          <p class="muted">Permita o rastreamento e aponte o sitemap.</p>
+          <label>URL do sitemap <input type="url" id="rbSitemap" placeholder="https://oseusite.com/sitemap.xml"></label>
+          <button class="btn btn-outline" id="btnGerarRobots">Gerar robots.txt</button>
+          <pre class="code" id="rbSaida"></pre>
+        </div>
+        <div class="tool">
+          <h3>Acelerador de indexação</h3>
+          <p class="muted">Envie o sitemap ao Google Search Console e o seu site é re-rastreado mais depressa.</p>
+          <ol class="mini-steps">
+            <li>Abra o <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
+            <li>Adicione e verifique a propriedade do seu site</li>
+            <li>Envie o sitemap gerado acima em "Sitemaps"</li>
+            <li>Publique 20 notícias/dia — a plataforma monitoriza o ritmo</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container copy">© 2026 Ranking24 — Painel do utilizador</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/feeds.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>
